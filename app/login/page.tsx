@@ -46,7 +46,12 @@ export default function LoginPage() {
       router.replace("/dashboard");
     } catch (err) {
       logout();
-      setError(err instanceof Error ? err.message : "Login failed. Please try again.");
+      const message = err instanceof Error ? err.message : "Login failed. Please try again.";
+      setError(
+        message === "Failed to fetch"
+          ? "Cannot reach backend API. Check backend URL, HTTPS, CORS, and whether the backend is running."
+          : message,
+      );
     } finally {
       setLoading(false);
     }
