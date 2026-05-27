@@ -285,7 +285,7 @@ function partnerPayload(data: Partial<CA>) {
 }
 
 export async function login(email: string, password: string) {
-  const path = "/api/auth/admin/login";
+  const path = "/api/auth/login";
   const response = await fetch(`${getApiBase()}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
