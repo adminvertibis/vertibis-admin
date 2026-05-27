@@ -34,9 +34,26 @@ const input = {
 
 const planColors: Record<string, string> = {
   starter: "#94a3b8",
-  professional: "#4e9cff",
+  growth: "#2ecc71",
+  scale: "#4e9cff",
+  firm: "#4e9cff",
+  network: "#f59e0b",
+  "founding-lite": "#38bdf8",
+  "founding-pro": "#a855f7",
+  "founding-elite": "#fbbf24",
   enterprise: "#a855f7",
 };
+
+const planOptions = [
+  { value: "starter", label: "Starter" },
+  { value: "growth", label: "Growth" },
+  { value: "scale", label: "Scale" },
+  { value: "firm", label: "Firm" },
+  { value: "network", label: "Network" },
+  { value: "founding-lite", label: "Founding Lite" },
+  { value: "founding-pro", label: "Founding Pro" },
+  { value: "founding-elite", label: "Founding Elite" },
+];
 
 interface CAFormData {
   name: string;
@@ -105,14 +122,21 @@ export default function CAManagementPage() {
     }
   }
 
-  function toggleStatus(id: string) {
-    setCAs((prev) =>
-      prev.map((ca) =>
-        ca.id === id
-          ? { ...ca, status: ca.status === "active" ? "suspended" : ca.status === "suspended" ? "active" : "active" }
-          : ca
-      )
-    );
+  async function toggleStatus(id: string) {
+    const target = cas.find((ca) => ca.id === id);
+    if (!target) return;
+
+    const nextStatus = target.status === "active" ? "suspended" : "active";
+    setSaving(true);
+    setActionError(null);
+    try {
+      const updated = await api.updateCA(id, { status: nextStatus });
+      setCAs((prev) => prev.map((ca) => ca.id === id ? { ...ca, ...updated } : ca));
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Unable to update partner status.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const summary = {
@@ -173,9 +197,7 @@ export default function CAManagementPage() {
             style={{ ...input, width: 160 }}
           >
             <option value="all">All Plans</option>
-            <option value="starter">Starter</option>
-            <option value="professional">Professional</option>
-            <option value="enterprise">Enterprise</option>
+            {planOptions.map((plan) => <option key={plan.value} value={plan.value}>{plan.label}</option>)}
           </select>
           <button
             onClick={openAdd}
@@ -315,9 +337,7 @@ export default function CAManagementPage() {
               <div>
                 <label style={{ fontSize: 12, color: "#94a3b8", fontWeight: 500, display: "block", marginBottom: 6 }}>Plan</label>
                 <select value={form.plan} onChange={(e) => setForm((f) => ({ ...f, plan: e.target.value }))} style={input}>
-                  <option value="starter">Starter</option>
-                  <option value="professional">Professional</option>
-                  <option value="enterprise">Enterprise</option>
+                  {planOptions.map((plan) => <option key={plan.value} value={plan.value}>{plan.label}</option>)}
                 </select>
               </div>
               <div>
