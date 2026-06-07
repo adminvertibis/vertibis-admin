@@ -21,11 +21,11 @@ const input = {
 export default function ProfilePage() {
   const stats = useStats();
   const [saved, setSaved] = useState(false);
-  const [pwSaved, setPwSaved] = useState(false);
+  const [pwError, setPwError] = useState("");
   const [profile, setProfile] = useState({
     name: "Admin",
-    email: "admin@vertibis.in",
-    phone: "+91 98765 00001",
+    email: "",
+    phone: "",
     role: "Super Admin",
     timezone: "Asia/Kolkata",
   });
@@ -48,11 +48,8 @@ export default function ProfilePage() {
   }
 
   function handleSavePw() {
-    if (passwords.newPw && passwords.newPw === passwords.confirm) {
-      setPwSaved(true);
-      setPasswords({ current: "", newPw: "", confirm: "" });
-      setTimeout(() => setPwSaved(false), 2000);
-    }
+    setPasswords({ current: "", newPw: "", confirm: "" });
+    setPwError("Admin password is managed by the backend ADMIN_PASSWORD environment variable. Rotate it in the backend deployment and redeploy.");
   }
 
   return (
@@ -137,11 +134,16 @@ export default function ProfilePage() {
               </div>
               <button
                 onClick={handleSavePw}
-                style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 20, padding: "10px 20px", backgroundColor: pwSaved ? "#2ecc71" : "#1e2d45", border: "none", borderRadius: 8, color: pwSaved ? "#fff" : "#94a3b8", fontWeight: 600, fontSize: 14, cursor: "pointer", transition: "all 0.3s" }}
+                style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 20, padding: "10px 20px", backgroundColor: "#1e2d45", border: "none", borderRadius: 8, color: "#94a3b8", fontWeight: 600, fontSize: 14, cursor: "pointer", transition: "all 0.3s" }}
               >
-                {pwSaved ? <CheckCircle size={15} /> : <Key size={15} />}
-                {pwSaved ? "Password Updated!" : "Update Password"}
+                <Key size={15} />
+                Backend Managed
               </button>
+              {pwError && (
+                <p style={{ color: "#fca5a5", fontSize: 12, marginTop: 12 }}>
+                  {pwError}
+                </p>
+              )}
             </div>
           </div>
 

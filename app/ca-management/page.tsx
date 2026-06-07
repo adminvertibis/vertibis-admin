@@ -11,7 +11,6 @@ import {
   Edit2,
   UserCheck,
   X,
-  ChevronDown,
   Mail,
   Phone,
   MapPin,

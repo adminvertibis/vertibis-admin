@@ -8,8 +8,6 @@ import { DollarSign, Zap, TrendingUp, CreditCard, Search } from "lucide-react";
 import {
   AreaChart,
   Area,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
